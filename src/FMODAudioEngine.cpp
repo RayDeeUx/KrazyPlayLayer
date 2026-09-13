@@ -2,13 +2,11 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MuteRewardsSFXFMODAEHook, FMODAudioEngine) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("FMODAudioEngine::playEffect", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("FMODAudioEngine::playEffect", -3999);
 	}
 	struct Fields {
 		const std::array<std::string_view, 4> badSFX = { "achievement_01.ogg", "magicExplosion.ogg", "gold02.ogg", "secretKey.ogg" };

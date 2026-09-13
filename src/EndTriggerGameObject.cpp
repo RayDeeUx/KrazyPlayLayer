@@ -2,13 +2,11 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MyEndTriggerGameObject, EndTriggerGameObject) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("EndTriggerGameObject::customObjectSetup", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("EndTriggerGameObject::customObjectSetup", -3999);
 	}
 	void customObjectSetup(gd::vector<gd::string>& p0, gd::vector<void*>& p1) {
 		EndTriggerGameObject::customObjectSetup(p0, p1);

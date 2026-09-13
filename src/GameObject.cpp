@@ -2,13 +2,11 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (3999)
-
 using namespace geode::prelude;
 
 class $modify(MyGameObject, GameObject) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("GameObject::activateObject", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("GameObject::activateObject", 3999);
 	}
 	virtual void activateObject() {
 		const Manager* manager = Manager::getSharedInstance();

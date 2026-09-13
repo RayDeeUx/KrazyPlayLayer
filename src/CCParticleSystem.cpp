@@ -2,13 +2,11 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MyCCParticleSystem, CCParticleSystem) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("CCParticleSystem::initParticle", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("CCParticleSystem::initParticle", -3999);
 	}
 	void initParticle(cocos2d::sCCParticle* p0) {
 		CCParticleSystem::initParticle(p0);

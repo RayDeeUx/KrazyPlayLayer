@@ -2,13 +2,11 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-#define ID_NOT_IN_VECTOR(id, theVector)\
-	std::ranges::find(theVector, id) != theVector.end()
+#define ID_NOT_IN_VECTOR(id, theVector) std::ranges::find(theVector, id) != theVector.end()
 
 class $modify(MyEffectGameObject, EffectGameObject) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("EffectGameObject::triggerObject", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("EffectGameObject::triggerObject", -3999);
 	}
 	struct Fields {
 		const std::array<int, 2> sfxObjects = {3602, 3603};

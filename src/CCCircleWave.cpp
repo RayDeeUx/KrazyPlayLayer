@@ -2,11 +2,9 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 class $modify(MyCCCircleWave, CCCircleWave) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("CCCircleWave::setPosition", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("CCCircleWave::setPosition", -3999);
 	}
 	void setPosition(cocos2d::CCPoint const& p0) {
 		CCCircleWave::setPosition(p0);

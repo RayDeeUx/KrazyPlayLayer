@@ -2,11 +2,9 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 class $modify(MyCCLightFlash, CCLightFlash) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("CCLightFlash::playEffect", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("CCLightFlash::playEffect", -3999);
 	}
 	void playEffect(cocos2d::CCPoint point, cocos2d::ccColor3B color, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, float p12, float p13, float p14, float p15, int p16, bool p17, bool p18, float p19) {
 		CCLightFlash::playEffect(

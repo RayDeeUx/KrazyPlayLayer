@@ -2,18 +2,16 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MyPlayLayer, PlayLayer) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("PlayLayer::showCompleteEffect", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("PlayLayer::setupHasCompleted", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("PlayLayer::toggleGlitter", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("PlayLayer::postUpdate", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("PlayLayer::resetLevel", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("PlayLayer::addObject", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("PlayLayer::showCompleteEffect", -3999);
+		(void) self.setHookPriority("PlayLayer::setupHasCompleted", -3999);
+		(void) self.setHookPriority("PlayLayer::toggleGlitter", -3999);
+		(void) self.setHookPriority("PlayLayer::postUpdate", -3999);
+		(void) self.setHookPriority("PlayLayer::resetLevel", -3999);
+		(void) self.setHookPriority("PlayLayer::addObject", -3999);
 	}
 	struct Fields {
 		bool performHideTwoPlayerGuide = false;

@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.4",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.krazyplaylayer",
 	"name": "KrazyPlayLayer",
-	"version": "v1.2.4",
+	"version": "v1.2.5",
 	"developer": "RayDeeUx",
 	"description": "Edit properties a level's behavior. (Formerly part of ErysEdits.)",
-	"repository": "https://github.com/RayDeeUx/KrazyPlayLayer",
+	"repository": "https://codeberg.org/RayDeeUx/KrazyPlayLayer",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",

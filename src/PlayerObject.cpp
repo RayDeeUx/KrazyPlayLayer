@@ -2,8 +2,6 @@
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 #define HIDE(item)\
 	item->setVisible(false);\
 	item->setOpacity(0);\
@@ -14,9 +12,9 @@
 
 class $modify(MyPlayerObject, PlayerObject) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("PlayerObject::playSpiderDashEffect", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("PlayerObject::playerDestroyed", PREFERRED_HOOK_PRIO);
-		(void) self.setHookPriority("PlayerObject::update", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("PlayerObject::playSpiderDashEffect", -3999);
+		(void) self.setHookPriority("PlayerObject::playerDestroyed", -3999);
+		(void) self.setHookPriority("PlayerObject::update", -3999);
 	}
 	void playerDestroyed(bool p0) {
 		if (!Utils::modEnabled() || !Utils::getBool("muteLevelOnDeath") || Utils::isEclipse())
