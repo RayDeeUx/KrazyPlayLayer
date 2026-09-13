@@ -23,6 +23,15 @@ else()
     message(STATUS "Found Geode: $ENV{GEODE_SDK}")
 endif()
 
+if (DEFINED ENV{GITHUB_ACTIONS})
+    message(STATUS "Enabling unity build")
+    set_target_properties(
+        ${PROJECT_NAME} PROPERTIES
+        UNITY_BUILD ON
+        UNITY_BUILD_UNIQUE_ID "GEODE_UNITY_NS_ID"
+    )
+endif()
+
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 setup_geode_mod(${PROJECT_NAME})
