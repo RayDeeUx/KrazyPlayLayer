@@ -149,8 +149,8 @@ class $modify(MyPlayLayer, PlayLayer) {
 					text->setOpacity(0);
 					text->setZOrder(-3999);
 					text->setString("");
-					text->setPositionX(PREFERRED_HOOK_PRIO);
-					text->setPositionY(PREFERRED_HOOK_PRIO);
+					text->setPositionX(-3999);
+					text->setPositionY(-3999);
 				} else if (const auto sprite = typeinfo_cast<CCSprite*>(node)) {
 					if (typeinfo_cast<CCLabelBMFont*>(sprite)) continue;
 					if (cocos::isSpriteFrameName(sprite, "floorLine_001.png")) sprite->setVisible(false);
