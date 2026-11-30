@@ -8,7 +8,7 @@ class $modify(MyEndTriggerGameObject, EndTriggerGameObject) {
 	static void onModify(auto& self) {
 		(void) self.setHookPriority("EndTriggerGameObject::customObjectSetup", -3999);
 	}
-	void customObjectSetup(gd::vector<gd::string>& p0, gd::vector<void*>& p1) {
+	void customObjectSetup(std::vector<std::string>& p0, std::vector<void*>& p1) {
 		EndTriggerGameObject::customObjectSetup(p0, p1);
 		if (!Manager::getSharedInstance()->modEnabled) return;
 		const PlayLayer* pl = PlayLayer::get();

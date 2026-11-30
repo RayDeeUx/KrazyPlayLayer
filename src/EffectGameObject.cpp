@@ -12,7 +12,7 @@ class $modify(MyEffectGameObject, EffectGameObject) {
 		const std::array<int, 2> sfxObjects = {3602, 3603};
 		const std::array<int, 2> audioObjects = {1934, 3602};
 	};
-	void triggerObject(GJBaseGameLayer* p0, int p1, gd::vector<int> const* p2) {
+	void triggerObject(GJBaseGameLayer* p0, int p1, std::vector<int> const* p2) {
 		const Manager* manager = Manager::getSharedInstance();
 		if (!manager->modEnabled)
 			return EffectGameObject::triggerObject(p0, p1, p2);

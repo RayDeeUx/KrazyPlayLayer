@@ -11,7 +11,7 @@ class $modify(MuteRewardsSFXFMODAEHook, FMODAudioEngine) {
 	struct Fields {
 		const std::array<std::string_view, 4> badSFX = { "achievement_01.ogg", "magicExplosion.ogg", "gold02.ogg", "secretKey.ogg" };
 	};
-	int playEffect(gd::string path, float speed, float p2, float volume) {
+	int playEffect(std::string path, float speed, float p2, float volume) {
 		const Manager* manager = Manager::getSharedInstance();
 		if (!manager->modEnabled || !manager->muteRewardsSFX || Utils::isEclipse())
 			return FMODAudioEngine::playEffect(path, speed, p2, volume);
